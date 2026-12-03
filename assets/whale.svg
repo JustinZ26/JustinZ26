@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" width="800" height="220" role="img" aria-label="A little whale swimming around, who occasionally turns evil and eats goldfish">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c4a6e"/>
+      <stop offset="1" stop-color="#082f49"/>
+    </linearGradient>
+    <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7dd3fc" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#7dd3fc" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="800" height="220" rx="16"/></clipPath>
+    <style>
+      /* one 24s cycle: chill lap (0-50%), goldfish drop + anger (50-60%),
+         dash + chomp (60-70%), back to chill (70-100%) */
+      .swim   { animation: swim 24s ease-in-out infinite; }
+      .bob    { animation: bob 3s ease-in-out infinite; }
+      .shake  { animation: shake 24s linear infinite; }
+      .tail   { transform-origin: -56px 2px; animation: tail 0.9s ease-in-out infinite; }
+      .fin    { transform-origin: 2px 20px; animation: fin 1.2s ease-in-out infinite; }
+      .drop   { animation: spout 4.5s ease-out infinite; opacity: 0; }
+      .chill  { animation: chill 24s linear infinite; }
+      .angry  { animation: angry 24s linear infinite; opacity: 0; }
+      .speed  { animation: speed 24s linear infinite; opacity: 0; }
+      .fall   { animation: fall 24s ease-out infinite; opacity: 0; }
+      .wiggle { animation: wiggle 0.5s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+      .chomp  { animation: chomp 24s ease-out infinite; opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+      .bubble { animation: rise 7s linear infinite; opacity: 0; }
+      .weed   { animation: sway 4s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; }
+      .rays   { animation: shimmer 6s ease-in-out infinite; }
+
+      @keyframes swim {
+        0%    { transform: translate(110px, 120px) scale(1, 1); }
+        8%    { transform: translate(300px, 90px)  scale(1, 1); }
+        16%   { transform: translate(500px, 135px) scale(1, 1); }
+        22%   { transform: translate(680px, 100px) scale(1, 1); }
+        26%   { transform: translate(690px, 105px) scale(-1, 1); }
+        34%   { transform: translate(480px, 140px) scale(-1, 1); }
+        42%   { transform: translate(280px, 85px)  scale(-1, 1); }
+        46%   { transform: translate(110px, 115px) scale(-1, 1); }
+        50%   { transform: translate(110px, 120px) scale(1, 1); }
+        60%   { transform: translate(110px, 120px) scale(1, 1); }
+        61.5% { transform: translate(90px, 122px)  scale(1, 1); animation-timing-function: cubic-bezier(.7, 0, .9, .5); }
+        66%   { transform: translate(560px, 108px) scale(1, 1); }
+        70%   { transform: translate(578px, 110px) scale(1, 1); }
+        74%   { transform: translate(585px, 112px) scale(-1, 1); }
+        85%   { transform: translate(350px, 92px)  scale(-1, 1); }
+        96%   { transform: translate(110px, 120px) scale(-1, 1); }
+        100%  { transform: translate(110px, 120px) scale(1, 1); }
+      }
+      @keyframes shake {
+        0%, 54.5%, 60%, 100% { transform: translate(0, 0); }
+        55%   { transform: translate(-3px, 1px); }
+        55.5% { transform: translate(3px, -1px); }
+        56%   { transform: translate(-3px, 0); }
+        56.5% { transform: translate(3px, 1px); }
+        57%   { transform: translate(-2px, -1px); }
+        57.5% { transform: translate(2px, 0); }
+        58%   { transform: translate(-2px, 1px); }
+        58.5% { transform: translate(2px, 0); }
+      }
+      @keyframes chill  { 0%, 52.5% { opacity: 1; } 53%, 67.5% { opacity: 0; } 69%, 100% { opacity: 1; } }
+      @keyframes angry  { 0%, 52.5% { opacity: 0; } 53.5%, 66.5% { opacity: 1; } 68%, 100% { opacity: 0; } }
+      @keyframes speed  { 0%, 61.5% { opacity: 0; } 62.5%, 65.5% { opacity: 0.8; } 66.5%, 100% { opacity: 0; } }
+      @keyframes fall {
+        0%, 50%   { opacity: 0; transform: translateY(-150px); }
+        50.5%     { opacity: 1; transform: translateY(-150px); }
+        55%       { opacity: 1; transform: translateY(0); }
+        65.6%     { opacity: 1; transform: translateY(0); }
+        65.8%, 100% { opacity: 0; transform: translateY(0); }
+      }
+      @keyframes chomp {
+        0%, 65.5% { opacity: 0; transform: scale(0.3) rotate(-8deg); }
+        66.5%     { opacity: 1; transform: scale(1.2) rotate(-8deg); }
+        67.5%     { opacity: 1; transform: scale(1) rotate(-8deg); }
+        72%       { opacity: 1; transform: scale(1) rotate(-8deg); }
+        74%, 100% { opacity: 0; transform: scale(1) rotate(-8deg); }
+      }
+      @keyframes wiggle { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+      @keyframes bob    { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+      @keyframes tail   { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+      @keyframes fin    { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(14deg); } }
+      @keyframes spout {
+        0%, 55% { opacity: 0; transform: translate(0, 0); }
+        60%     { opacity: 1; }
+        85%     { opacity: 0.8; }
+        100%    { opacity: 0; transform: translate(var(--dx), -34px); }
+      }
+      @keyframes rise {
+        0%   { opacity: 0; transform: translateY(0); }
+        10%  { opacity: 0.7; }
+        90%  { opacity: 0.5; }
+        100% { opacity: 0; transform: translateY(-200px); }
+      }
+      @keyframes sway    { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+      @keyframes shimmer { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+      @media (prefers-reduced-motion: reduce) {
+        .swim { animation: none; transform: translate(400px, 110px); }
+        .bob, .shake, .tail, .fin, .drop, .bubble, .weed, .rays, .chill { animation: none; }
+        .angry, .speed, .fall, .chomp { animation: none; opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="800" height="220" fill="url(#sea)"/>
+
+    <!-- light rays -->
+    <g class="rays">
+      <polygon points="120,0 170,0 260,220 150,220" fill="url(#ray)"/>
+      <polygon points="380,0 410,0 470,220 390,220" fill="url(#ray)"/>
+      <polygon points="600,0 660,0 740,220 620,220" fill="url(#ray)"/>
+    </g>
+
+    <!-- bubbles -->
+    <g fill="none" stroke="#7dd3fc" stroke-width="1.5">
+      <circle class="bubble" cx="60"  cy="215" r="4" style="animation-delay:0s"/>
+      <circle class="bubble" cx="200" cy="220" r="3" style="animation-delay:2.2s"/>
+      <circle class="bubble" cx="330" cy="215" r="5" style="animation-delay:4.1s"/>
+      <circle class="bubble" cx="470" cy="220" r="3" style="animation-delay:1.3s"/>
+      <circle class="bubble" cx="590" cy="215" r="4" style="animation-delay:5.4s"/>
+      <circle class="bubble" cx="740" cy="220" r="3" style="animation-delay:3.2s"/>
+    </g>
+
+    <!-- seaweed + sand -->
+    <ellipse cx="400" cy="232" rx="460" ry="26" fill="#0b3954"/>
+    <g fill="#0f766e">
+      <path class="weed" d="M40,220 C30,195 52,180 40,150 C56,175 50,195 50,220Z"/>
+      <path class="weed" d="M58,220 C52,200 66,190 60,170 C72,190 68,205 66,220Z" style="animation-delay:-1.5s"/>
+      <path class="weed" d="M520,220 C510,200 530,185 520,160 C536,182 530,200 530,220Z" style="animation-delay:-0.8s"/>
+      <path class="weed" d="M750,220 C740,192 764,176 752,140 C770,170 762,196 762,220Z" style="animation-delay:-2.4s"/>
+      <path class="weed" d="M770,220 C764,204 778,194 772,176 C784,194 780,208 778,220Z" style="animation-delay:-0.3s"/>
+    </g>
+
+    <!-- goldfish (drop in, get eaten) -->
+    <g transform="translate(618,104)">
+      <g class="fall">
+        <g class="wiggle">
+          <path d="M8,0 L18,-7 L16,0 L18,7Z" fill="#f97316"/>
+          <ellipse cx="0" cy="0" rx="10" ry="6" fill="#fb923c"/>
+          <path d="M-1,-5 L4,-9 L6,-4Z" fill="#f97316"/>
+          <circle cx="-5" cy="-1" r="1.6" fill="#1f2937"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(648,92)">
+      <g class="fall" style="animation-delay:0.25s">
+        <g class="wiggle" style="animation-delay:-0.2s">
+          <path d="M7,0 L15,-6 L13,0 L15,6Z" fill="#f97316"/>
+          <ellipse cx="0" cy="0" rx="8" ry="5" fill="#fdba74"/>
+          <circle cx="-4" cy="-1" r="1.4" fill="#1f2937"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(640,124)">
+      <g class="fall" style="animation-delay:0.5s">
+        <g class="wiggle" style="animation-delay:-0.35s">
+          <path d="M8,0 L17,-6 L15,0 L17,6Z" fill="#ea580c"/>
+          <ellipse cx="0" cy="0" rx="9" ry="5.5" fill="#fb923c"/>
+          <circle cx="-4.5" cy="-1" r="1.5" fill="#1f2937"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- the whale -->
+    <g class="swim">
+      <g class="bob">
+        <g class="shake">
+          <!-- speed lines (dash) -->
+          <g class="speed" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round">
+            <path d="M-100,-18 H-140"/>
+            <path d="M-104,2 H-160"/>
+            <path d="M-100,22 H-135"/>
+          </g>
+          <!-- spout -->
+          <g fill="#bae6fd">
+            <circle class="drop" cx="30" cy="-40" r="3"   style="--dx:-10px"/>
+            <circle class="drop" cx="30" cy="-40" r="3.5" style="--dx:0px; animation-delay:0.1s"/>
+            <circle class="drop" cx="30" cy="-40" r="3"   style="--dx:10px; animation-delay:0.2s"/>
+          </g>
+          <!-- tail -->
+          <path class="tail" fill="#0284c7"
+                d="M-52,-2 C-66,-6 -76,-20 -94,-26 C-86,-12 -86,-2 -80,4 C-86,10 -88,22 -94,30 C-78,26 -66,12 -52,8Z"/>
+          <!-- body -->
+          <path fill="#0ea5e9"
+                d="M-60,2 C-60,-34 -10,-46 30,-36 C60,-28 72,-6 66,10 C60,30 20,38 -20,32 C-46,28 -60,16 -60,2Z"/>
+          <!-- belly -->
+          <path fill="#7dd3fc"
+                d="M-38,20 C-8,34 32,32 60,14 C48,30 6,40 -24,30 C-30,28 -35,25 -38,20Z"/>
+          <g stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" fill="none">
+            <path d="M0,28 C14,30 30,28 44,22"/>
+            <path d="M-14,25 C4,28 24,26 40,19"/>
+          </g>
+          <!-- fin -->
+          <path class="fin" fill="#0284c7" d="M2,20 C6,36 20,42 28,34 C20,30 12,24 2,20Z"/>
+          <!-- eye -->
+          <circle cx="42" cy="-6" r="4.5" fill="#082f49"/>
+          <circle cx="43.5" cy="-7.5" r="1.5" fill="#ffffff"/>
+
+          <!-- chill face -->
+          <g class="chill">
+            <ellipse cx="48" cy="4" rx="5" ry="2.5" fill="#f9a8d4" opacity="0.6"/>
+            <path d="M54,10 Q60,14 64,7" stroke="#082f49" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </g>
+
+          <!-- evil face -->
+          <g class="angry">
+            <!-- slanted lid + eyebrow -->
+            <path d="M34,-16 L52,-9 L52,-16Z" fill="#0ea5e9"/>
+            <path d="M34,-14 L52,-7" stroke="#082f49" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="44" cy="-4.5" r="1.6" fill="#ef4444"/>
+            <!-- anger mark -->
+            <g stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" fill="none">
+              <path d="M12,-52 Q16,-48 12,-44"/>
+              <path d="M22,-52 Q18,-48 22,-44"/>
+              <path d="M13,-53 Q17,-49 21,-53"/>
+              <path d="M13,-43 Q17,-47 21,-43"/>
+            </g>
+            <!-- open mouth with sharp teeth -->
+            <path d="M40,8 L67,1 L66,19 L45,17Z" fill="#082f49"/>
+            <path d="M43,8 L46,13 L49,7 Z M51,6 L54,11.5 L57,5 Z M59,4 L62,9.5 L65,2.5 Z" fill="#ffffff"/>
+            <path d="M48,17.2 L51,12.5 L54,17.4 Z M56,17.6 L59,13 L62,17.9 Z" fill="#ffffff"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- chomp! -->
+    <text class="chomp" x="650" y="62" text-anchor="middle"
+          font-family="'Comic Sans MS','Chalkboard SE','Trebuchet MS',sans-serif"
+          font-size="26" font-weight="bold" fill="#fde047" stroke="#082f49" stroke-width="1.2">CHOMP!</text>
+  </g>
+</svg>
